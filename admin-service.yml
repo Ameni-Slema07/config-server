@@ -1,0 +1,42 @@
+server:
+  port: 8081  # Port spécifique pour le service Admin
+
+spring:
+  application:
+    name: admin-service  # Nom du service pour Config Server & Eureka
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/databaseadmin?createDatabaseIfNotExist=true&useSSL=false&useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC
+    username: root
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      file-size-threshold: 2KB
+      max-file-size: 200MB
+      max-request-size: 215MB
+
+  cloud:
+    config:
+      import: optional:configserver:http://localhost:8888  # Import depuis Config Server
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    hostname: localhost
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: DEBUG
